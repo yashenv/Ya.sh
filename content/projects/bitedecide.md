@@ -126,7 +126,7 @@ Swipe Weights:
 ## 🔗 Links
 
 - [Live Demo](https://bite-decide.vercel.app/)
-- [GitHub Repository](https://github.com/yash-raj10/BiteDecide)
+- [GitHub Repository](https://github.com/yashenv/BiteDecide)
 
 ---
 

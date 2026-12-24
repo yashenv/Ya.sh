@@ -10,37 +10,37 @@ featured: false
 
 ---
 
-### � [FNotifier](https://github.com/yash-raj10/FNotifier)
+### 🔔 [FNotifier](https://github.com/yashenv/FNotifier)
 
 A lightweight automation tool (like Zapier) built with Go that handles form submissions and distributes data simultaneously to PostgreSQL, Telegram, and Google Sheets. Features Google OAuth2 and leverages Go's concurrency for fast background services.
 
 ---
 
-### �🕷️ [Go Web Crawler](https://github.com/yash-raj10/go-web-crawler)
+### 🕷️ [Go Web Crawler](https://github.com/yashenv/web-crawler)
 
 A simple, concurrent web crawler in Go that extracts all anchor links from internal pages within a domain. Built using `net/http`, `url`, and `steelx/extractlinks`.
 
 ---
 
-### 🧱 [Go Rate Limiting Middleware](https://github.com/yash-raj10/go-rate-limit-gin)
+### 🧱 [Go Rate Limiting Middleware](https://github.com/yashenv/RateLim)
 
 A lightweight, plug-and-play rate limiting middleware for Gin with support for IP-based Sliding Window, Token Bucket, and Leaky Bucket algorithms.
 
 ---
 
-### 🕵️ [Anon](https://github.com/yash-raj10/anon-messenger)
+### 🕵️ [Anon](https://github.com/yashenv/Anon)
 
 A social platform for sending anonymous messages to people by college or name. Built using **Go**, **Next.js**, and **PostgreSQL**, with optional user profiles and public search.
 
 ---
 
-### 🔊 [AudiX](https://github.com/yash-raj10/audix)
+### 🔊 [AudiX](https://github.com/yashenv/audix)
 
 A social audio-sharing platform where users post and comment on audio clips ("audi"). Backend in Go (Gin), frontend in Next.js, and storage on AWS S3.
 
 ---
 
-### 🎤 [TechTalkers](https://github.com/yash-raj10/techtalkers)
+### 🎤 [TechTalkers](https://github.com/yashenv/techtalkers)
 
 A platform for showcasing public speakers in tech. Includes talk portfolios, CFPs from conferences, a Gemini-powered chatbot, and a speaker-organizer matchmaking feature.
 

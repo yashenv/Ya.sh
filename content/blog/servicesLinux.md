@@ -15,12 +15,12 @@ In General terms, Services in Linux help you to configure software to run in the
 
 Services are necessary for various reasons like Continuous operations, Automation, resource management, etc. For example, Services run in the background and operate independently of user interactions. This allows them to provide continuous functionality without any user intervention. Eg:- a web server Software like Apache HTTP can continue to serve web pages to users without needing direct input from users.
 
-##Some Basic Commands related to Services
+## Some Basic Commands related to Services
 
 - To Start a Service:-
   `service <Service name> start` or `systemctl start <Service name>`
 - To Stop a Service:-
-  `service <Service name> start` or `systemctl stop <Service name>`
+  `service <Service name> stop` or `systemctl stop <Service name>`
 - Configure a service to start at startup:-
   `systemctl enable <Service name>`
 - Configure a service to not start at startup:-
@@ -29,12 +29,14 @@ Services are necessary for various reasons like Continuous operations, Automatio
   `systemctl status <Service name>` ( for ex.)
 
 ![A man controlling the Universe with Linux](/images/blog/linux-services.webp)
-##Configuring your Application as a Service
-let's suppose you have an app.py application and you want to configure this as a service & also a service that will automatically start itself when we reboot the system. For this, we have to add a unit file under `/etc/systemd/system` that will have the same name as the application with an extension service, here it will look like `app.service` & in this unit file, we have to define some sections under [] bracket like [Service] and provide directives (ex:- Excstart) to them
+
+## Configuring your Application as a Service
+
+let's suppose you have an app.py application and you want to configure this as a service & also a service that will automatically start itself when we reboot the system. For this, we have to add a unit file under `/etc/systemd/system` that will have the same name as the application with an extension service, here it will look like `app.service` & in this unit file, we have to define some sections under [] bracket like [Service] and provide directives (ex:- ExecStart) to them
 
 ```
 [Service]
-ExcStart = <command used to run the application> #(enough to make app.py a service)
+ExecStart = <command used to run the application> #(enough to make app.py a service)
 
 [Install]
 WantedBy=multi-user.target #To automatically run when system boots up
@@ -48,9 +50,9 @@ and that's it you can use app.py as a service Now. some extra directive which is
 Description= python application # Meta data about the application
 
 [Service]
-ExexStart=<command used to run the application>
-ExexStartPre=<path of application> #dependency which is used before running the app.py
-ExexStartPost=<path of application> #dependency which is used after running the app.py
+ExecStart=<command used to run the application>
+ExecStartPre=<path of application> #dependency which is used before running the app.py
+ExecStartPost=<path of application> #dependency which is used after running the app.py
 Restart=always #restart the application when it crashes
 
 [Install]

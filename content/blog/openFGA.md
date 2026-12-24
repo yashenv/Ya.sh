@@ -345,7 +345,7 @@ func shareFile(c *gin.Context) {
 **Conclusion**
 Successfully implementing the Role-Based Access Control (RBAC) and doing this manually can quickly get messy as an application grows in complexity. That's where OpenFGA truly shines. it brings structure, scalability, and flexibility to authorisation without forcing you to reinvent the wheel. With just a few API calls, you can define and enforce permissions across users, roles, and resources in a clean way.
 
-`You can access the full code here` ([https://github.com/yash-raj10/Go-openFGA-implementation](https://github.com/yash-raj10/Go-openFGA-implementation))
+`You can access the full code here` ([https://github.com/yashenv/Go-openFGA-implementation](https://github.com/yashenv/Go-openFGA-implementation))
 
 📖 **Read on Dev.to** → [dev.to article](https://dev.to/yashraj10)
 
