@@ -1,0 +1,464 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme static {
+  --color-night: #090722;
+  --color-sky: #dce8ff;
+  --color-dusk: #93a5d8;
+  --color-line: #2a2a66;
+  --color-visor: #ff3f6e;
+  --color-soft: #b4c0e4;
+  --color-hair: #1d1b4d;
+  --color-volt: #6ff0ff;
+  --font-sans: var(--font-familjen), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+}
+
+/* Colours only the scene uses. Keep them and the theme colours as #rrggbb. */
+:root {
+  --scene-field: #45339e;
+  --scene-deep: #2133c7;
+  --scene-pale: #8cd4ff;
+  --scene-plum: #540155;
+  --hero: clamp(40rem, 100svh, 62.5rem);
+}
+
+/* Registered so the light can glide instead of jumping. */
+@property --light-x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+@property --light-y {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-night);
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    color: var(--color-sky);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-visor);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-visor);
+    color: var(--color-night);
+  }
+}
+
+@layer components {
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-dusk);
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    color: var(--color-visor);
+    text-decoration-color: currentColor;
+  }
+  .page-title {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .column {
+    width: min(100% - 3rem, 60rem);
+    margin-inline: auto;
+  }
+  /* Dates, tags and other small facts. */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--color-dusk);
+  }
+
+  /* Pixel titles: a pale layer, and a red one seen only where the light falls. */
+  .title-light {
+    --unit: clamp(4px, 0.55vw, 7px);
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    transition:
+      --light-x 0.35s ease-out,
+      --light-y 0.35s ease-out;
+  }
+  .small-pixels .title-light {
+    --unit: 4px;
+  }
+  .pixel-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--unit) * 2) calc(var(--unit) * 5);
+    fill: var(--color-sky);
+  }
+  .pixel-words svg {
+    width: calc(var(--units) * var(--unit));
+    max-width: 100%;
+    height: auto;
+  }
+  .pixel-words-lit {
+    position: absolute;
+    inset: 0;
+    fill: var(--color-visor);
+    mask-image: radial-gradient(circle 6.5rem at var(--light-x) var(--light-y), #000, transparent);
+  }
+
+  .post-title {
+    max-width: 24em;
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .pixel-bullet {
+    position: relative;
+    padding-left: 1.125rem;
+  }
+  .pixel-bullet::before {
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    width: 0.25rem;
+    height: 0.25rem;
+    background: var(--color-dusk);
+    content: "";
+  }
+
+  /* Company names: links that should be noticed. */
+  .name-link {
+    color: var(--color-visor);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.25em;
+  }
+  .name-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* See-through panel with one cut corner. The gradient draws the cut edge. */
+  .glass {
+    --cut: 16px;
+    --edge: color-mix(in srgb, var(--color-sky) 16%, transparent);
+    border: 1px solid var(--edge);
+    background:
+      linear-gradient(-45deg, var(--edge) calc(var(--cut) * 0.7071 + 1px), transparent 0),
+      color-mix(in srgb, var(--color-sky) 4%, color-mix(in srgb, var(--color-night) 45%, transparent));
+    background-origin: border-box;
+    backdrop-filter: blur(14px) saturate(1.4);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background-color: var(--color-night);
+    }
+  }
+  .site-header {
+    position: fixed;
+    z-index: 20;
+    inset: 0.875rem 0 auto;
+    pointer-events: none;
+  }
+  .site-header > div {
+    --cut: 12px;
+    display: flex;
+    align-items: center;
+    height: 3rem;
+    padding-inline: 1rem;
+    pointer-events: auto;
+  }
+  .nav-link {
+    position: relative;
+    padding-block: 0.625rem;
+    font-size: 0.9375rem;
+    color: var(--color-soft);
+    transition: color 0.2s;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current] {
+    color: var(--color-sky);
+  }
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0.4rem;
+    left: 0;
+    height: 2px;
+    background: var(--color-visor);
+    content: "";
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.25s ease-out;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current]::after {
+    scale: 1 1;
+  }
+
+  /* Four corner marks that close in on whatever is pointed at. */
+  .lock {
+    position: relative;
+  }
+  .lock::after {
+    --arm: 12px;
+    --c: var(--color-volt);
+    position: absolute;
+    inset: -14px;
+    pointer-events: none;
+    content: "";
+    opacity: 0;
+    background:
+      linear-gradient(var(--c) 0 0) 0 0 / var(--arm) 1px,
+      linear-gradient(var(--c) 0 0) 0 0 / 1px var(--arm),
+      linear-gradient(var(--c) 0 0) 100% 0 / var(--arm) 1px,
+      linear-gradient(var(--c) 0 0) 100% 0 / 1px var(--arm),
+      linear-gradient(var(--c) 0 0) 0 100% / var(--arm) 1px,
+      linear-gradient(var(--c) 0 0) 0 100% / 1px var(--arm),
+      linear-gradient(var(--c) 0 0) 100% 100% / var(--arm) 1px,
+      linear-gradient(var(--c) 0 0) 100% 100% / 1px var(--arm);
+    background-repeat: no-repeat;
+    transition:
+      inset 0.22s ease-out,
+      opacity 0.15s;
+  }
+  .lock:hover::after,
+  .lock:focus-within::after {
+    inset: -6px;
+    opacity: 1;
+  }
+
+  /* Quiet lists on the inner pages. */
+  .quiet-list > li {
+    display: grid;
+    gap: 0.375rem 2rem;
+    padding-block: 1.625rem;
+    border-top: 1px solid var(--color-hair);
+  }
+  .quiet-list > li:last-child {
+    border-bottom: 1px solid var(--color-hair);
+  }
+  .quiet-title {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+  .quiet-text {
+    max-width: 60ch;
+    font-size: 0.9688rem;
+    line-height: 1.6;
+    color: var(--color-soft);
+  }
+  @media (min-width: 48rem) {
+    .quiet-list > li {
+      grid-template-columns: 11rem 1fr;
+    }
+  }
+  /* The scene: the page places the portrait and name, the canvas covers them. */
+  .scene {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .scene-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .scene-portrait {
+    position: absolute;
+    z-index: -2;
+    max-width: none;
+    height: auto;
+  }
+  .scene [data-scene-name] {
+    transition: opacity 0.5s;
+  }
+  .scene[data-live] .scene-canvas {
+    opacity: 1;
+  }
+  .scene[data-live] [data-scene-name] {
+    opacity: 0;
+  }
+
+  .scene-hero {
+    /* Runs on under the next section, which the pixels fall into. */
+    height: calc(var(--hero) * 1.3);
+    margin-bottom: calc(var(--hero) * -0.3);
+  }
+  .scene-hero .scene-portrait {
+    --size: min(56vw, calc(var(--hero) * 0.92));
+    top: calc(var(--hero) * 1.03 - var(--size));
+    right: max(-1rem, calc(50% - 44rem));
+    width: var(--size);
+    mask-image: linear-gradient(#000 75%, transparent);
+  }
+  .hero-frame {
+    position: relative;
+    height: var(--hero);
+  }
+  .scene-hero + * {
+    position: relative;
+    z-index: 1;
+  }
+  .scene-hero .scene-text {
+    padding-top: calc(var(--hero) * 0.24);
+  }
+  .scene-name {
+    display: block;
+    width: 31vw;
+    max-width: 32rem;
+  }
+  .scene-intro {
+    width: fit-content;
+    max-width: 25rem;
+    margin-top: 2rem;
+  }
+  /* The visor peeks over the footer: the portrait's lower half hangs out of sight. */
+  .scene-footer {
+    height: 11rem;
+    mask-image: linear-gradient(transparent, #000 60%);
+  }
+  .scene-footer .scene-portrait {
+    top: 1.5rem;
+    right: max(1.5rem, calc(50% - 30rem));
+    width: 20rem;
+  }
+
+  @media (max-width: 760px) {
+    .scene-hero .scene-portrait {
+      --size: min(108vw, 54svh);
+      top: calc(var(--hero) * 1.01 - var(--size));
+      right: auto;
+      left: 50%;
+      translate: -50% 0;
+    }
+    .scene-hero .scene-text {
+      padding-top: 6.5rem;
+    }
+    .scene-name {
+      width: 56vw;
+      max-width: 19rem;
+    }
+    .scene-intro {
+      margin-top: 1.25rem;
+    }
+    .scene-footer .scene-portrait {
+      right: -1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene-canvas,
+    .scene [data-scene-name],
+    .title-light,
+    .lock::after,
+    .nav-link::after {
+      transition: none;
+    }
+  }
+}
+
+/* Markdown. Outside any layer so it wins over the typography plugin's defaults. */
+.prose {
+  --tw-prose-body: var(--color-soft);
+  --tw-prose-headings: var(--color-sky);
+  --tw-prose-lead: var(--color-dusk);
+  --tw-prose-links: var(--color-sky);
+  --tw-prose-bold: var(--color-sky);
+  --tw-prose-counters: var(--color-dusk);
+  --tw-prose-bullets: var(--color-dusk);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-sky);
+  --tw-prose-quote-borders: var(--color-visor);
+  --tw-prose-captions: var(--color-dusk);
+  --tw-prose-code: var(--color-sky);
+  --tw-prose-pre-code: var(--color-sky);
+  --tw-prose-pre-bg: transparent;
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line);
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.prose a {
+  font-weight: inherit;
+  text-decoration-color: var(--color-dusk);
+  text-underline-offset: 0.25em;
+}
+.prose a:hover {
+  color: var(--color-visor);
+}
+.prose :where(h2, h3, h4) {
+  font-weight: 500;
+  line-height: 1.3;
+  scroll-margin-top: 6rem;
+}
+.prose h2 {
+  font-size: 1.375rem;
+}
+.prose h3 {
+  font-size: 1.125rem;
+}
+.prose :where(strong) {
+  font-weight: 500;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+/* Three pixels in place of a full-width line. */
+.prose hr {
+  width: 1.75rem;
+  height: 0.25rem;
+  margin-block: 2.75rem;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--color-dusk) 0 0.25rem, transparent 0.25rem 0.75rem);
+}
+.prose pre {
+  border: 1px solid var(--color-hair);
+  border-radius: 0;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  background-color: color-mix(in srgb, #000 45%, var(--color-night)) !important;
+}
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: color-mix(in srgb, var(--color-dusk) 16%, transparent);
+  font-weight: 400;
+}
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+.prose img {
+  height: auto;
+}
+.table-scroll {
+  overflow-x: auto;
+}

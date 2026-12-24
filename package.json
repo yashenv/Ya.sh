@@ -1,29 +1,39 @@
 {
-  "name": "zaggonaut",
+  "name": "yash-wtf",
+  "version": "1.0.0",
+  "private": true,
   "type": "module",
-  "version": "0.0.1",
-  "packageManager": "pnpm@10.6.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/vercel": "^8.1.5",
-    "@tailwindcss/typography": "^0.5.16",
-    "@tailwindcss/vite": "^4.0.8",
-    "astro": "^5.3.1",
-    "tailwindcss": "^4.0.8"
+    "@fontsource/familjen-grotesk": "^5.3.1",
+    "@shikijs/rehype": "^4.8.2",
+    "gray-matter": "^4.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rehype-slug": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "sharp": "^0.35.6",
+    "shiki": "^4.8.2",
+    "unified": "^11.0.5"
   },
   "devDependencies": {
-    "@types/node": "^22.13.5"
-  },
-  "pnpm": {
-    "ignoredBuiltDependencies": [
-      "@tailwindcss/oxide",
-      "esbuild",
-      "sharp"
-    ]
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
