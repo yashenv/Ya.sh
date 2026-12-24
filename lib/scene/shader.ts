@@ -12,12 +12,12 @@ export const FRAGMENT = `#version 300 es
 precision highp float;
 uniform vec2 uSize, uAim, uLight;
 uniform float uCell, uTime, uBeam, uPower;
+uniform vec2 uFade;       // where the pixels start and finish breaking up
+uniform vec3 uNight, uField, uDeep, uPale, uPlum, uAccent, uInk;
 uniform vec3 uPortrait;  // x, y, size
 uniform vec4 uCalm;      // left, top, right, bottom: kept dim behind text
 uniform sampler2D uImage, uMask;
 out vec4 color;
-
-const vec3 NIGHT = vec3(.0353, .0275, .1333);
 
 float hash(vec2 p) {
   p = fract(p * vec2(.1031, .1030));
@@ -53,7 +53,22 @@ float beam(vec2 p) {
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
   vec2 cell = floor(px / uCell), p = (cell + .5) * uCell, inner = (px - p) / uCell;
-  float order = dither(cell), light = beam(p);
+  float order = dither(cell);
+
+  // Plum haze behind the lower half of the portrait, gone before the scene ends.
+  vec2 haze = (p - uPortrait.xy) / uPortrait.z;
+  float plum = smoothstep(.15, .85, haze.y) * smoothstep(1.25, .85, haze.y) * exp(-pow((haze.x - .5) / .85, 2.));
+  vec3 ground = mix(uNight, uPlum, plum * .7);
+
+  // Now and then a few rows slip sideways, like a bad signal.
+  float beat = floor(uTime * 9.), band = floor(cell.y / 5.);
+  float slip = step(.985, hash(vec2(beat, 3.))) * step(.72, hash(vec2(band, beat)));
+  p.x += slip * floor(hash(vec2(beat, band)) * 7. - 3.) * uCell;
+
+  // Towards the end of the scene, columns stretch down and pixels drop out.
+  float gone = smoothstep(uFade.x, uFade.y, p.y);
+  p.y -= floor(gone * gone * hash(vec2(cell.x, 7.)) * 26.) * uCell;
+  float light = beam(p);
 
   vec2 u = (p - uPortrait.xy) / uPortrait.z;
   float inside = step(0., u.x) * step(u.x, 1.) * step(0., u.y) * step(u.y, 1.);
@@ -65,19 +80,23 @@ void main() {
 
   float red = smoothstep(.12, .4, pic.r - pic.b * .75);
   float v = smoothstep(.3, .95, value) * edge;
-  vec3 k = mix(mix(vec3(.13, .2, .78), vec3(.55, .83, 1.), smoothstep(.45, .95, value)), vec3(1., .22, .36), red);
+  vec3 k = mix(mix(uDeep, uPale, smoothstep(.45, .95, value)), uAccent, red);
 
   float visor = step(.33, u.x) * step(u.x, .67) * step(.355, u.y) * step(u.y, .455) * red;
   float hot = exp(-pow((p.x - uLight.x) / uPortrait.z / .05, 2.)) * uPower;
   v = mix(v, mix(.3, .62 + .38 * hot, uPower), visor);
-  k = mix(k, mix(vec3(.3, .1, .28), mix(vec3(.93, .13, .3), vec3(1., .9, .88), hot), uPower), visor);
+  k = mix(k, mix(mix(uNight, uAccent, .25), mix(uAccent * .93, mix(uAccent, vec3(1.), .88), hot), uPower), visor);
 
   float sky = .1 + .1 * clouds(cell * .035 + vec2(uTime * .03, 0.));
-  if (v < sky) { v = sky; k = vec3(.27, .2, .62); }
+  if (v < sky) { v = sky; k = mix(uField, uAccent, plum * .3); }
+
+  // A faint scan line drifts down the portrait.
+  float scan = exp(-pow((u.y - fract(uTime * .09) * 1.5 + .2) * 45., 2.));
+  v += scan * .16 * inside * step(.001, uTime) * smoothstep(.1, .3, v);
 
   float spill = exp(-length((p - uLight) / uPortrait.z) * 6.) * .22 * uPower;
   float add = (light * .6 + spill) * (1. - visor);
-  k = mix(k, vec3(1., .25, .38), clamp(add * 1.7, 0., .9));
+  k = mix(k, uAccent, clamp(add * 1.7, 0., .9));
   v += add * (.45 + order * .5);
 
   vec2 away = max(max(uCalm.xy - p, p - uCalm.zw), 0.);
@@ -85,10 +104,13 @@ void main() {
 
   if (texelFetch(uMask, ivec2(cell), 0).r > .5) {
     v = .94;
-    k = mix(vec3(.863, .91, 1.), vec3(1., .27, .39), smoothstep(.12, .5, light));
+    k = mix(uInk, uAccent, smoothstep(.12, .5, light));
   }
+
+  v *= 1. - gone * .55;
+  v *= step(gone * 1.02, hash(cell + 11.) + .001);
 
   v = min(floor(clamp(v, 0., 1.) * 7. + order * .9) / 7., 1.);
   float r = .46 * sqrt(v), blur = .7 / uCell, d = max(abs(inner.x), abs(inner.y));
-  color = vec4(mix(NIGHT, k, smoothstep(r + blur, r - blur, d) * step(.02, v)), 1.);
+  color = vec4(mix(ground, k, smoothstep(r + blur, r - blur, d) * step(.02, v)), 1.);
 }`;

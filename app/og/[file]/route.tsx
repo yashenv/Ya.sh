@@ -9,7 +9,7 @@ export const dynamicParams = false;
 
 const titles = () =>
   new Map([
-    ["home.png", "Curious developer / hacker. Life at extremes."],
+    ["home.png", "Wired for the deep end. Developer / hacker."],
     ["blog.png", "Blog"],
     ["projects.png", "Projects"],
     ["experience.png", "Work"],

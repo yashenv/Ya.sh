@@ -24,7 +24,7 @@ Reference: `2026-12-24-visor-redesign-mockup.html`, "Visor portrait" view.
 | Pale sky | `#DCE8FF` | main text, name |
 | Dusk blue | `#93A5D8` | secondary text |
 | Indigo line | `#2A2A66` | dividers |
-| Visor red | `#FF4664` | visor light, links on hover, project icons |
+| Visor red | `#FF3F6E` | visor light, links on hover, project icons |
 
 - Type: Familjen Grotesk for text. The name and short page titles are drawn in pixels. DM Mono for dates, tags and code.
 - Dark only; the light/dark toggle goes away **(my call)**. The visor needs the dark to work.
@@ -49,6 +49,8 @@ Reference: `2026-12-24-visor-redesign-mockup.html`, "Visor portrait" view.
 - Projects: BiteDecide, Collabify, yamlDB and pixIT, each with a pixel icon, linking to its write-up. The rest are on `/projects` **(my call: today's home page shows seven)**.
 - Blog: the three posts, newest first.
 - Footer: GitHub, LinkedIn, X and dev.to. The template's random quotes go away **(my call)**.
+
+**Second revision** (Yash's review of the quieter pages): a floating see-through header with a visor mark; all page content in one centred 60rem column, the home page included; the portrait's lower half breaks into pixels that fall into the next section as you scroll; projects as glass panels with one cut corner and no pixel icons; project names as normal text. Cyberpunk details stay few: corner marks that lock on to the panel under the cursor, names that decode when pointed at, a rare signal glitch and a faint scan line on the portrait. Yash tried neon, yellow and ice palettes and kept indigo, because it matches the avatar used on GitHub and X; the avatar's plum (`#540155`) now glows behind the lower half of the portrait and the red is slightly pinker. Where this differs from the text below, this wins.
 
 **Inner pages** (revised after Yash reviewed the first version and asked for something subtler, closer in mood to the reference): no scene at the top. A narrow column, smaller and softer text, fainter lines, and dates and tags in DM Mono. Titles are in pixel letters and catch the visor's red light near the cursor. Posts and projects have a margin column with date, tags, links and contents. The visor peeks over the footer at the end of the page. Post titles stay in the normal font, because they are too long for pixels.
 

@@ -37,6 +37,7 @@ export function VisorScene({ mode, children }: Props) {
         lit,
         still: motion.matches,
         fine: mode === "footer",
+        dissolve: mode !== "footer",
         signal,
         onReady: () => setLive(true),
         onLost: () => setLive(false),
@@ -70,7 +71,7 @@ export function VisorScene({ mode, children }: Props) {
         fetchPriority={mode === "footer" ? "auto" : "high"}
       />
       <canvas ref={canvas} className="scene-canvas" aria-hidden="true" />
-      {children}
+      {mode === "footer" ? children : <div className="hero-frame">{children}</div>}
     </section>
   );
 }

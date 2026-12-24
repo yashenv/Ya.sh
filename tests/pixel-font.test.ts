@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { getProjects } from "@/lib/content";
 import { pixelWord } from "@/lib/pixel-font";
 
 describe("pixelWord", () => {
-  it("covers every project and section title", () => {
-    for (const title of ["Work", "Projects", "Blog", ...getProjects().map((p) => p.title)]) {
+  it("covers every section title", () => {
+    for (const title of ["Work", "Projects", "Blog"]) {
       for (const word of title.split(" ")) expect(pixelWord(word), word).not.toBeNull();
     }
   });

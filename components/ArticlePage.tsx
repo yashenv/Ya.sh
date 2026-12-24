@@ -19,7 +19,7 @@ export async function ArticlePage({ section, heading, facts, body }: Props) {
       <article className="grid gap-x-14 gap-y-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <div className="lg:col-start-2">{heading}</div>
         <aside className="lg:row-span-2 lg:row-start-1">
-          <div className="grid gap-7 lg:sticky lg:top-10">
+          <div className="grid gap-7 lg:sticky lg:top-24">
             {facts}
             {contents.length > 1 && (
               <nav aria-label="On this page" className="text-[0.9063rem] leading-snug max-lg:hidden">

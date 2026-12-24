@@ -27,7 +27,7 @@ export default function Experience() {
             <div>
               <h2 className="quiet-title">
                 {role.position},{" "}
-                <a href={role.url} className="link">
+                <a href={role.url} className="name-link">
                   {role.company}
                 </a>
               </h2>

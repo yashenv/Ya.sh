@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { Decode } from "@/components/Decode";
 import { Footer } from "@/components/Footer";
-import { Nav } from "@/components/Nav";
-import { PixelIcon } from "@/components/PixelIcon";
+import { Header } from "@/components/Header";
 import { PixelName } from "@/components/PixelName";
+import { PixelTitle } from "@/components/PixelTitle";
 import { PostRow } from "@/components/PostRow";
+import { ProjectCard } from "@/components/ProjectCard";
 import { VisorScene } from "@/components/VisorScene";
 import { getPosts, getProjects } from "@/lib/content";
 import { formatRange } from "@/lib/dates";
@@ -17,80 +19,77 @@ export default function Home() {
   const projects = getProjects().filter((project) => project.featured);
   const posts = getPosts().slice(0, 3);
 
+
   return (
     <>
+      <Header />
       <VisorScene mode="hero">
-        <header className="gutter absolute inset-x-0 top-0 flex py-4">
-          <Nav />
-        </header>
-        <div className="gutter scene-text">
+        <div className="column scene-text">
           <h1>
             <PixelName className="scene-name" data-scene-name />
           </h1>
-          <div className="scene-intro" data-scene-calm>
-            <p className="text-[clamp(1.5rem,2.3vw,2rem)] leading-tight font-medium tracking-tight">
-              Curious developer / hacker.
-              <br />
-              Life at extremes.
-            </p>
-            <p className="mt-3 text-dusk">Platform intern at Aftershoot, working in Go, Rust and Terraform.</p>
+          <div className="scene-intro lock" data-scene-calm>
+            <div className="glass px-5 py-4 sm:px-6 sm:py-5">
+              <p className="text-[clamp(1.25rem,1.8vw,1.625rem)] leading-tight font-medium tracking-tight">
+                <Decode onLoad>Wired for the deep end.</Decode>
+                <br />
+                <Decode onLoad>Developer / hacker.</Decode>
+              </p>
+            </div>
           </div>
         </div>
       </VisorScene>
 
-      <main id="main" className="gutter grid max-w-[100rem] gap-20 py-20 sm:gap-24 sm:py-24">
+      <main id="main" className="column grid gap-24 pt-20 pb-24 sm:gap-32 sm:pt-24">
         <section aria-labelledby="work">
-          <h2 id="work" className="section-title">
+          <PixelTitle as="h2" id="work">
             Work
-          </h2>
-          <ul>
+          </PixelTitle>
+          <ul className="quiet-list mt-9">
             {roles.map((role) => (
-              <li key={role.company} className="row">
-                <p className="text-dusk">{formatRange(role.start, role.end)}</p>
+              <li key={role.company}>
+                <p className="meta">{formatRange(role.start, role.end)}</p>
                 <div>
-                  <h3 className="row-title">
-                    {role.position}, {role.company}
+                  <h3 className="quiet-title">
+                    {role.position},{" "}
+                    <a href={role.url} className="name-link">
+                      {role.company}
+                    </a>
                   </h3>
-                  <p className="mt-1 max-w-[62ch] text-dusk">{role.points[0]}</p>
+                  <p className="quiet-text mt-1.5">{role.points[0]}</p>
                 </div>
               </li>
             ))}
           </ul>
-          <Link href="/experience" className="link mt-4 inline-block py-1">
+          <Link href="/experience" className="link mt-6 inline-block py-1 text-[0.9063rem]">
             Full work history
           </Link>
         </section>
 
         <section aria-labelledby="projects">
-          <h2 id="projects" className="section-title">
+          <PixelTitle as="h2" id="projects">
             Projects
-          </h2>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+          </PixelTitle>
+          <ul className="mt-9 grid gap-5 sm:grid-cols-2">
             {projects.map((project) => (
-              <li key={project.slug}>
-                <Link href={`/projects/${project.slug}`} className="group block">
-                  <PixelIcon slug={project.slug} className="mb-4 size-20 text-visor sm:size-27" />
-                  <h3 className="row-title group-hover:text-visor">{project.title}</h3>
-                  <p className="mt-1 leading-snug text-dusk">{project.description}</p>
-                </Link>
-              </li>
+              <ProjectCard key={project.slug} project={project} level="h3" />
             ))}
           </ul>
-          <Link href="/projects" className="link mt-8 inline-block py-1">
+          <Link href="/projects" className="link mt-7 inline-block py-1 text-[0.9063rem]">
             All projects
           </Link>
         </section>
 
         <section aria-labelledby="blog">
-          <h2 id="blog" className="section-title">
+          <PixelTitle as="h2" id="blog">
             Blog
-          </h2>
-          <ul>
+          </PixelTitle>
+          <ul className="quiet-list mt-9">
             {posts.map((post) => (
-              <PostRow key={post.slug} post={post} />
+              <PostRow key={post.slug} post={post} level="h3" />
             ))}
           </ul>
-          <Link href="/blog" className="link mt-4 inline-block py-1">
+          <Link href="/blog" className="link mt-6 inline-block py-1 text-[0.9063rem]">
             All posts
           </Link>
         </section>

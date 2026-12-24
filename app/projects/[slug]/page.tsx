@@ -1,7 +1,5 @@
 import { notFound } from "next/navigation";
 import { ArticlePage } from "@/components/ArticlePage";
-import { PixelIcon } from "@/components/PixelIcon";
-import { PixelTitle } from "@/components/PixelTitle";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { getProject, getProjects } from "@/lib/content";
 import { pageMetadata, shorten } from "@/lib/metadata";
@@ -30,13 +28,12 @@ export default async function ProjectPage({ params }: Props) {
       section="/projects"
       heading={
         <>
-          <PixelTitle>{project.title}</PixelTitle>
-          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-soft">{project.description}</p>
+          <h1 className="post-title">{project.title}</h1>
+          <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-soft">{project.description}</p>
         </>
       }
       facts={
         <>
-          <PixelIcon slug={project.slug} className="size-14 text-visor max-lg:hidden" />
           <p className="meta">{project.tags.join(", ")}</p>
           <ProjectLinks project={project} />
         </>

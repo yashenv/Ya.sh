@@ -2,7 +2,7 @@ import { sceneLayout } from "./layout";
 import { FRAGMENT, VERTEX } from "./shader";
 
 export type SceneOptions = {
-  /** Receives pointer events; the scene stops drawing while it is off screen. */
+  /** The scene stops drawing while it is off screen. */
   root: HTMLElement;
   /** The page places these elements; the scene draws over them. */
   portrait: HTMLElement;
@@ -18,11 +18,23 @@ export type SceneOptions = {
   /** Aborting stops the scene and frees what it holds. */
   signal: AbortSignal;
   onReady: () => void;
+  /** Breaks the bottom of the portrait into falling pixels, more so as the page scrolls. */
+  dissolve: boolean;
   /** The browser took the graphics context away; show the fallback. */
   onLost: () => void;
 };
 
-const UNIFORMS = ["uSize", "uAim", "uLight", "uCell", "uTime", "uBeam", "uPower", "uPortrait", "uCalm", "uImage", "uMask"] as const;
+const UNIFORMS = ["uSize", "uAim", "uLight", "uCell", "uTime", "uBeam", "uPower", "uPortrait", "uCalm", "uFade", "uImage", "uMask"] as const;
+/** The scene takes its colours from these CSS variables. */
+const COLORS = {
+  uNight: "--color-night",
+  uField: "--scene-field",
+  uDeep: "--scene-deep",
+  uPale: "--scene-pale",
+  uPlum: "--scene-plum",
+  uAccent: "--color-visor",
+  uInk: "--color-sky",
+};
 const TOUCH_HOLD = 4000;
 const NOWHERE = -1e5;
 
@@ -81,6 +93,7 @@ export async function createScene(canvas: HTMLCanvasElement, options: SceneOptio
   let width = 0;
   let height = 0;
   let size = 0;
+  let bottom = 0;
   let light = { x: 0, y: 0 };
   let pointer: { x: number; y: number } | null = null;
   let aim: { x: number; y: number } | null = null;
@@ -90,6 +103,12 @@ export async function createScene(canvas: HTMLCanvasElement, options: SceneOptio
   let frame = 0;
   let started = 0;
   let ready = false;
+
+  const style = getComputedStyle(root);
+  for (const [uniform, variable] of Object.entries(COLORS)) {
+    const hex = parseInt(style.getPropertyValue(variable).trim().slice(1), 16);
+    gl.uniform3f(gl.getUniformLocation(program, uniform), (hex >> 16) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255);
+  }
 
   const box = (element: HTMLElement) => {
     const a = element.getBoundingClientRect();
@@ -105,6 +124,7 @@ export async function createScene(canvas: HTMLCanvasElement, options: SceneOptio
     const cell = options.fine ? 3 : width <= 760 ? 4 : 6;
     const p = box(portrait);
     size = p.width;
+    bottom = p.y + size;
     const layout = sceneLayout({
       width,
       height,
@@ -156,6 +176,9 @@ export async function createScene(canvas: HTMLCanvasElement, options: SceneOptio
     const slide = Math.max(-1, Math.min(1, (aim.x - light.x) / (width * 0.35))) * size * 0.115;
 
     const dpr = canvas.width / width;
+    const scrolled = still ? 0 : Math.max(0, Math.min(1, -root.getBoundingClientRect().top / innerHeight));
+    const end = options.dissolve ? bottom - scrolled * size * 0.06 : 1e6;
+    gl!.uniform2f(u.uFade, (end - size * (0.2 + scrolled * 0.65)) * dpr, end * dpr);
     gl!.uniform2f(u.uAim, aim.x * dpr, aim.y * dpr);
     gl!.uniform2f(u.uLight, (light.x + slide) * dpr, light.y * dpr);
     gl!.uniform1f(u.uTime, time);
@@ -181,9 +204,14 @@ export async function createScene(canvas: HTMLCanvasElement, options: SceneOptio
   }
 
   if (!still && lit) {
-    root.addEventListener("pointermove", (e) => e.pointerType !== "touch" && point(e), { signal });
-    root.addEventListener("pointerdown", point, { signal });
-    root.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && (pointer = null), { signal });
+    window.addEventListener("pointermove", (e) => e.pointerType !== "touch" && point(e), { signal, passive: true });
+    root.addEventListener("pointerdown", point, { signal, passive: true });
+    document.documentElement.addEventListener(
+      "pointerleave",
+      // Lifting a finger also counts as leaving; the light should stay on the tap for a while.
+      (e) => e.pointerType !== "touch" && (pointer = null),
+      { signal },
+    );
   }
 
   const resize = new ResizeObserver(measure);
