@@ -3,7 +3,7 @@ import type { Project } from "@/lib/content";
 export function ProjectLinks({ project }: { project: Project }) {
   if (!project.githubUrl && !project.liveUrl) return null;
   return (
-    <p className="mt-3 flex gap-5">
+    <p className="flex gap-5 text-[0.9063rem]">
       {project.githubUrl && (
         <a href={project.githubUrl} className="link" aria-label={`${project.title} on GitHub`}>
           GitHub

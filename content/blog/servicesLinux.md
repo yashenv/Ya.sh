@@ -1,7 +1,7 @@
 ---
 title: "Services in Linux: How to Configure Your Own App as a Service."
 description: Learn what Linux services are, why they matter, how to control them with commands, and how to configure your own Python app as a service.
-tags: \["linux", "services", "systemctl", "devops"]
+tags: ["linux", "services", "systemctl", "devops"]
 time: 4
 featured: true
 timestamp: 2024-12-19T09:00:00+00:00

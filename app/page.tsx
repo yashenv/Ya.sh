@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { PixelIcon } from "@/components/PixelIcon";
 import { PixelName } from "@/components/PixelName";
@@ -86,7 +87,7 @@ export default function Home() {
           </h2>
           <ul>
             {posts.map((post) => (
-              <PostRow key={post.slug} post={post} level="h3" />
+              <PostRow key={post.slug} post={post} />
             ))}
           </ul>
           <Link href="/blog" className="link mt-4 inline-block py-1">
@@ -94,6 +95,7 @@ export default function Home() {
           </Link>
         </section>
       </main>
+      <Footer />
     </>
   );
 }

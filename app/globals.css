@@ -7,7 +7,22 @@
   --color-dusk: #93a5d8;
   --color-line: #2a2a66;
   --color-visor: #ff4664;
+  --color-soft: #b4c0e4;
+  --color-hair: #1d1b4d;
   --font-sans: var(--font-familjen), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+}
+
+/* Registered so the light can glide instead of jumping. */
+@property --light-x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+@property --light-y {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0%;
 }
 
 @layer base {
@@ -22,6 +37,8 @@
     color: var(--color-sky);
     font-size: 1.0625rem;
     line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   :focus-visible {
     outline: 2px solid var(--color-visor);
@@ -54,6 +71,98 @@
     letter-spacing: -0.02em;
     text-wrap: balance;
     overflow-wrap: break-word;
+  }
+  .column {
+    width: min(100% - 3rem, 62rem);
+    margin-inline: auto;
+  }
+  /* Dates, tags and other small facts. */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--color-dusk);
+  }
+
+  /* Pixel titles: a pale layer, and a red one seen only where the light falls. */
+  .title-light {
+    --unit: clamp(4px, 0.55vw, 7px);
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    transition:
+      --light-x 0.35s ease-out,
+      --light-y 0.35s ease-out;
+  }
+  .pixel-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--unit) * 2) calc(var(--unit) * 5);
+    fill: var(--color-sky);
+  }
+  .pixel-words svg {
+    width: calc(var(--units) * var(--unit));
+    max-width: 100%;
+    height: auto;
+  }
+  .pixel-words-lit {
+    position: absolute;
+    inset: 0;
+    fill: var(--color-visor);
+    mask-image: radial-gradient(circle 6.5rem at var(--light-x) var(--light-y), #000, transparent);
+  }
+
+  .post-title {
+    max-width: 24em;
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .pixel-bullet {
+    position: relative;
+    padding-left: 1.125rem;
+  }
+  .pixel-bullet::before {
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    width: 0.25rem;
+    height: 0.25rem;
+    background: var(--color-dusk);
+    content: "";
+  }
+
+  /* Quiet lists on the inner pages. */
+  .quiet-list > li {
+    display: grid;
+    gap: 0.375rem 2rem;
+    padding-block: 1.625rem;
+    border-top: 1px solid var(--color-hair);
+  }
+  .quiet-list > li:last-child {
+    border-bottom: 1px solid var(--color-hair);
+  }
+  .quiet-title {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+  .quiet-text {
+    max-width: 60ch;
+    font-size: 0.9688rem;
+    line-height: 1.6;
+    color: var(--color-soft);
+  }
+  @media (min-width: 48rem) {
+    .quiet-list > li {
+      grid-template-columns: 11rem 1fr;
+    }
   }
   .section-title {
     margin-bottom: 1.75rem;
@@ -134,15 +243,15 @@
     max-width: 25rem;
     margin-top: 2rem;
   }
-  .scene-band {
-    height: 8.5rem;
-    border-block: 1px solid var(--color-line);
+  /* The visor peeks over the footer: the portrait's lower half hangs out of sight. */
+  .scene-footer {
+    height: 11rem;
+    mask-image: linear-gradient(transparent, #000 60%);
   }
-  /* Centres the visor, which sits 40.5% of the way down the portrait. */
-  .scene-band .scene-portrait {
-    right: 4vw;
-    width: 40rem;
-    top: calc(4.25rem - 40rem * 0.405);
+  .scene-footer .scene-portrait {
+    top: 1.5rem;
+    right: max(1.5rem, calc(50% - 31rem));
+    width: 20rem;
   }
 
   @media (max-width: 760px) {
@@ -162,19 +271,15 @@
     .scene-intro {
       margin-top: 1.25rem;
     }
-    .scene-band {
-      height: 6.5rem;
-    }
-    .scene-band .scene-portrait {
-      right: -7rem;
-      width: 28rem;
-      top: calc(3.25rem - 28rem * 0.405);
+    .scene-footer .scene-portrait {
+      right: -1.5rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .scene-canvas,
-    .scene [data-scene-name] {
+    .scene [data-scene-name],
+    .title-light {
       transition: none;
     }
   }
@@ -182,13 +287,13 @@
 
 /* Markdown. Outside any layer so it wins over the typography plugin's defaults. */
 .prose {
-  --tw-prose-body: var(--color-sky);
+  --tw-prose-body: var(--color-soft);
   --tw-prose-headings: var(--color-sky);
   --tw-prose-lead: var(--color-dusk);
   --tw-prose-links: var(--color-sky);
   --tw-prose-bold: var(--color-sky);
   --tw-prose-counters: var(--color-dusk);
-  --tw-prose-bullets: var(--color-visor);
+  --tw-prose-bullets: var(--color-dusk);
   --tw-prose-hr: var(--color-line);
   --tw-prose-quotes: var(--color-sky);
   --tw-prose-quote-borders: var(--color-visor);
@@ -198,7 +303,9 @@
   --tw-prose-pre-bg: #04031a;
   --tw-prose-th-borders: var(--color-line);
   --tw-prose-td-borders: var(--color-line);
-  max-width: 70ch;
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.75;
   overflow-wrap: break-word;
 }
 .prose a {
@@ -210,12 +317,35 @@
   color: var(--color-visor);
 }
 .prose :where(h2, h3, h4) {
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 500;
+  line-height: 1.3;
+  scroll-margin-top: 2rem;
+}
+.prose h2 {
+  font-size: 1.375rem;
+}
+.prose h3 {
+  font-size: 1.125rem;
+}
+.prose :where(strong) {
+  font-weight: 500;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+/* Three pixels in place of a full-width line. */
+.prose hr {
+  width: 1.75rem;
+  height: 0.25rem;
+  margin-block: 2.75rem;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--color-dusk) 0 0.25rem, transparent 0.25rem 0.75rem);
 }
 .prose pre {
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-hair);
   border-radius: 0;
+  font-size: 0.8125rem;
+  line-height: 1.7;
   background-color: #04031a !important;
 }
 .prose :not(pre) > code {

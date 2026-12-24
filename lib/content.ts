@@ -25,11 +25,12 @@ function read<T extends Entry>(folder: string, extra: (data: Record<string, unkn
       if (!data.title || !data.description || !data.timestamp) {
         throw new Error(`content/${folder}/${file} needs a title, description and timestamp`);
       }
+      if (!Array.isArray(data.tags)) throw new Error(`content/${folder}/${file} needs tags written like ["Go", "Docker"]`);
       return {
         slug: file.slice(0, -3),
         title: data.title,
         description: data.description,
-        tags: data.tags ?? [],
+        tags: data.tags,
         date: new Date(data.timestamp).toISOString(),
         body: content,
         ...extra(data),
@@ -94,4 +95,18 @@ export async function renderMarkdown(markdown: string) {
     .use(rehypeStringify)
     .process(markdown);
   return String(file);
+}
+
+const ENTITIES: Record<string, string> = { "&#x26;": "&", "&#x3C;": "<", "&lt;": "<", "&gt;": ">", "&amp;": "&" };
+
+/** Second-level headings of rendered Markdown, without tags or a leading emoji. */
+export function contentsOf(html: string) {
+  return [...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/gs)].map(([, id, inner]) => ({
+    id,
+    text: inner
+      .replace(/<[^>]+>/g, "")
+      .replace(/&[#\w]+;/g, (entity) => ENTITIES[entity] ?? entity)
+      .replace(/^[^\p{L}\p{N}]+/u, "")
+      .trim(),
+  }));
 }

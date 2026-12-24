@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { InnerPage } from "@/components/InnerPage";
-import { getPost, getPosts, renderMarkdown } from "@/lib/content";
+import { ArticlePage } from "@/components/ArticlePage";
+import { getPost, getPosts } from "@/lib/content";
 import { formatDay } from "@/lib/dates";
 import { pageMetadata, shorten } from "@/lib/metadata";
 
@@ -25,14 +25,19 @@ export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
   return (
-    <InnerPage>
-      <article>
-        <h1 className="page-title max-w-[22em]">{post.title}</h1>
-        <p className="mt-4 text-dusk">
-          <time dateTime={post.date}>{formatDay(post.date)}</time>, {post.minutes} min read
-        </p>
-        <div className="prose mt-12 text-[1.0625rem]" dangerouslySetInnerHTML={{ __html: await renderMarkdown(post.body) }} />
-      </article>
-    </InnerPage>
+    <ArticlePage
+      section="/blog"
+      heading={<h1 className="post-title">{post.title}</h1>}
+      facts={
+        <div className="meta">
+          <p>
+            <time dateTime={post.date}>{formatDay(post.date)}</time>
+          </p>
+          <p>{post.minutes} min read</p>
+          <p className="mt-3">{post.tags.join(", ")}</p>
+        </div>
+      }
+      body={post.body}
+    />
   );
 }

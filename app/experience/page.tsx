@@ -1,4 +1,5 @@
 import { InnerPage } from "@/components/InnerPage";
+import { PixelTitle } from "@/components/PixelTitle";
 import { formatRange } from "@/lib/dates";
 import { roles } from "@/lib/experience";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,30 +13,32 @@ export const metadata = pageMetadata({
 
 export default function Experience() {
   return (
-    <InnerPage>
-      <h1 className="page-title">Work</h1>
-      <ul className="mt-12">
+    <InnerPage section="/experience">
+      <PixelTitle>Work</PixelTitle>
+      <ul className="quiet-list mt-16">
         {roles.map((role) => (
-          <li key={role.company} className="row">
-            <div className="text-dusk">
+          <li key={role.company}>
+            <div className="meta">
               <p>{formatRange(role.start, role.end)}</p>
               <p>
                 {role.location}, {role.type.toLowerCase()}
               </p>
             </div>
-            <div className="max-w-[66ch]">
-              <h2 className="row-title">
+            <div>
+              <h2 className="quiet-title">
                 {role.position},{" "}
                 <a href={role.url} className="link">
                   {role.company}
                 </a>
               </h2>
-              <ul className="mt-3 grid list-disc gap-2 pl-5 marker:text-visor">
+              <ul className="quiet-text mt-3 grid gap-2">
                 {role.points.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point} className="pixel-bullet">
+                    {point}
+                  </li>
                 ))}
               </ul>
-              <p className="mt-3 text-dusk">{role.skills.join(", ")}</p>
+              <p className="meta mt-4">{role.skills.join(", ")}</p>
             </div>
           </li>
         ))}

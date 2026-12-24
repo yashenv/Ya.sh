@@ -26,7 +26,7 @@ Reference: `2026-12-24-visor-redesign-mockup.html`, "Visor portrait" view.
 | Indigo line | `#2A2A66` | dividers |
 | Visor red | `#FF4664` | visor light, links on hover, project icons |
 
-- Type: Familjen Grotesk throughout. The name is drawn in pixels. Code blocks use a monospace font.
+- Type: Familjen Grotesk for text. The name and short page titles are drawn in pixels. DM Mono for dates, tags and code.
 - Dark only; the light/dark toggle goes away **(my call)**. The visor needs the dark to work.
 - The scene is the one loud thing. Everything below it stays quiet.
 - Not used, because they are the reference site's signature: orange sunset, landscape scene, dotted dividers, `[BRACKET]` labels, Doto and IBM Plex fonts.
@@ -50,7 +50,7 @@ Reference: `2026-12-24-visor-redesign-mockup.html`, "Visor portrait" view.
 - Blog: the three posts, newest first.
 - Footer: GitHub, LinkedIn, X and dev.to. The template's random quotes go away **(my call)**.
 
-**Inner pages** have no full scene. A narrow pixel band with the visor light sits at the top, then readable text at up to about 70 characters a line.
+**Inner pages** (revised after Yash reviewed the first version and asked for something subtler, closer in mood to the reference): no scene at the top. A narrow column, smaller and softer text, fainter lines, and dates and tags in DM Mono. Titles are in pixel letters and catch the visor's red light near the cursor. Posts and projects have a margin column with date, tags, links and contents. The visor peeks over the footer at the end of the page. Post titles stay in the normal font, because they are too long for pixels.
 
 ## Behaviour
 

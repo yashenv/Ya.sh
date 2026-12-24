@@ -2,7 +2,7 @@
 title: "Why We Don't Use Pointers to change the value of the element in Slice Data Type in Go Lang!"
 description: Discover why Go slices don’t need pointers to modify their elements by exploring their internal structure—a pointer to an underlying array plus length and capacity. Learn how this makes slices behave like reference types and why similar rules apply to maps and channels.
 
-tags: \["Golang", "slices", "pointers", "memory-management"]
+tags: ["Golang", "slices", "pointers", "memory-management"]
 time: 2
 featured: true
 timestamp: 2023-11-04T09:00:00+00:00

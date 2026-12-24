@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getPost, getPosts, getProject, getProjects, renderMarkdown } from "@/lib/content";
+import { contentsOf, getPost, getPosts, getProject, getProjects, renderMarkdown } from "@/lib/content";
 import { roles } from "@/lib/experience";
 
 describe("content", () => {
@@ -35,10 +35,28 @@ describe("content", () => {
     }
   });
 
+  it("reads tags as clean lists however they were written", () => {
+    for (const { slug, tags } of [...getPosts(), ...getProjects()]) {
+      expect(Array.isArray(tags), slug).toBe(true);
+      expect(tags.length, slug).toBeGreaterThan(0);
+      for (const tag of tags) expect(tag, slug).toMatch(/^[^,[\]"\s][^,[\]"]*$/);
+    }
+  });
+
   it("highlights code and wraps tables", async () => {
     expect(await renderMarkdown("```go\nfunc main() {}\n```")).toMatch(/class="shiki/);
     expect(await renderMarkdown("```\nplain\n```")).toContain("plain");
     expect(await renderMarkdown("|a|b|\n|-|-|\n|1|2|")).toContain('class="table-scroll"');
+  });
+});
+
+describe("contentsOf", () => {
+  it("lists second-level headings as plain text", async () => {
+    const html = await renderMarkdown("## 📦 The `Details` & more\n\n### Skipped\n\n## Next");
+    expect(contentsOf(html)).toEqual([
+      { id: "-the-details--more", text: "The Details & more" },
+      { id: "next", text: "Next" },
+    ]);
   });
 });
 

@@ -13,6 +13,8 @@ export type SceneOptions = {
   lit: boolean;
   /** Draws a single frame, for people who prefer reduced motion. */
   still: boolean;
+  /** Uses smaller pixels, for a small portrait. */
+  fine: boolean;
   /** Aborting stops the scene and frees what it holds. */
   signal: AbortSignal;
   onReady: () => void;
@@ -100,7 +102,7 @@ export async function createScene(canvas: HTMLCanvasElement, options: SceneOptio
     width = root.clientWidth;
     height = root.clientHeight;
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    const cell = width <= 760 ? 4 : 6;
+    const cell = options.fine ? 3 : width <= 760 ? 4 : 6;
     const p = box(portrait);
     size = p.width;
     const layout = sceneLayout({

@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 type Props = {
-  mode: "hero" | "band" | "off";
+  mode: "hero" | "footer" | "off";
   children?: ReactNode;
 };
 
@@ -36,6 +36,7 @@ export function VisorScene({ mode, children }: Props) {
         image: "/scene/avatar.jpg",
         lit,
         still: motion.matches,
+        fine: mode === "footer",
         signal,
         onReady: () => setLive(true),
         onLost: () => setLive(false),
@@ -53,10 +54,10 @@ export function VisorScene({ mode, children }: Props) {
       motion.removeEventListener("change", begin);
       current.abort();
     };
-  }, [lit]);
+  }, [lit, mode]);
 
   return (
-    <section ref={root} className={`scene scene-${mode === "band" ? "band" : "hero"}`} data-live={live || undefined}>
+    <section ref={root} className={`scene scene-${mode === "footer" ? "footer" : "hero"}`} data-live={live || undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={portrait}
@@ -65,7 +66,8 @@ export function VisorScene({ mode, children }: Props) {
         width={900}
         height={900}
         alt=""
-        fetchPriority={mode === "band" ? "auto" : "high"}
+        loading={mode === "footer" ? "lazy" : "eager"}
+        fetchPriority={mode === "footer" ? "auto" : "high"}
       />
       <canvas ref={canvas} className="scene-canvas" aria-hidden="true" />
       {children}

@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
-import { InnerPage } from "@/components/InnerPage";
+import { ArticlePage } from "@/components/ArticlePage";
+import { PixelIcon } from "@/components/PixelIcon";
+import { PixelTitle } from "@/components/PixelTitle";
 import { ProjectLinks } from "@/components/ProjectLinks";
-import { getProject, getProjects, renderMarkdown } from "@/lib/content";
+import { getProject, getProjects } from "@/lib/content";
 import { pageMetadata, shorten } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,14 +26,22 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
   return (
-    <InnerPage>
-      <article>
-        <h1 className="page-title">{project.title}</h1>
-        <p className="mt-4 max-w-[62ch] text-xl">{project.description}</p>
-        <p className="mt-2 text-dusk">{project.tags.join(", ")}</p>
-        <ProjectLinks project={project} />
-        <div className="prose mt-12 text-[1.0625rem]" dangerouslySetInnerHTML={{ __html: await renderMarkdown(project.body) }} />
-      </article>
-    </InnerPage>
+    <ArticlePage
+      section="/projects"
+      heading={
+        <>
+          <PixelTitle>{project.title}</PixelTitle>
+          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-soft">{project.description}</p>
+        </>
+      }
+      facts={
+        <>
+          <PixelIcon slug={project.slug} className="size-14 text-visor max-lg:hidden" />
+          <p className="meta">{project.tags.join(", ")}</p>
+          <ProjectLinks project={project} />
+        </>
+      }
+      body={project.body}
+    />
   );
 }
