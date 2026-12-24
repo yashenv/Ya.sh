@@ -1,3 +1,4 @@
+import { VT323 } from "next/font/google";
 import Link from "next/link";
 import { Decode } from "@/components/Decode";
 import { Footer } from "@/components/Footer";
@@ -12,6 +13,8 @@ import { formatRange } from "@/lib/dates";
 import { roles } from "@/lib/experience";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
+
+const terminal = VT323({ subsets: ["latin"], weight: "400", display: "swap" });
 
 export const metadata = pageMetadata({ description: site.description, path: "/", image: "home" });
 
@@ -30,7 +33,7 @@ export default function Home() {
           </h1>
           <div className="scene-intro lock" data-scene-calm>
             <div className="glass px-5 py-4 sm:px-6 sm:py-5">
-              <p className="text-[clamp(1.25rem,1.8vw,1.625rem)] leading-tight font-medium tracking-tight">
+              <p className={`${terminal.className} text-[clamp(1.75rem,2.4vw,2.25rem)] leading-none max-[22rem]:text-2xl max-[22rem]:leading-none`}>
                 <Decode onLoad>Wired for the deep end.</Decode>
                 <br />
                 <Decode onLoad>Developer / hacker.</Decode>

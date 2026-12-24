@@ -26,7 +26,7 @@ Reference: `2026-12-24-visor-redesign-mockup.html`, "Visor portrait" view.
 | Indigo line | `#2A2A66` | dividers |
 | Visor red | `#FF3F6E` | visor light, links on hover, project icons |
 
-- Type: Familjen Grotesk for text. The name and short page titles are drawn in pixels. DM Mono for dates, tags and code.
+- Type: Familjen Grotesk for text. The name and short page titles are drawn in pixels. DM Mono for dates, tags and code. VT323 for the home page tagline only.
 - Dark only; the light/dark toggle goes away **(my call)**. The visor needs the dark to work.
 - The scene is the one loud thing. Everything below it stays quiet.
 - Not used, because they are the reference site's signature: orange sunset, landscape scene, dotted dividers, `[BRACKET]` labels, Doto and IBM Plex fonts.
