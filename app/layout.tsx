@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Familjen_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
@@ -23,6 +24,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         {children}
+        {/* Counts visits without cookies. Also has to be switched on in the Vercel dashboard. */}
+        <Analytics />
       </body>
     </html>
   );
