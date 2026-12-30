@@ -15,19 +15,20 @@ export function Header({ current }: { current?: string }) {
             <path fill="#fff" d="M3 2h2v2H3z" />
           </svg>
         </Link>
-        <nav aria-label="Main" className="ml-auto flex items-center gap-4 sm:gap-7">
+        {/* Phones show only Work, Blog and GitHub. */}
+        <nav aria-label="Main" className="ml-auto flex items-center gap-5 sm:gap-7">
           {site.nav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={item.href === current ? "true" : undefined} className="nav-link">
+            <Link key={item.href} href={item.href} aria-current={item.href === current ? "true" : undefined} className={`nav-link ${item.href === "/projects" ? "max-sm:hidden" : ""}`}>
               {item.label}
             </Link>
           ))}
-          <a href={site.social[0].href} className="nav-link max-sm:hidden">
+          <a href={site.social[0].href} className="nav-link">
             GitHub
           </a>
           {site.social.map(
             (link) =>
               link.x && (
-                <a key={link.href} href={link.href} rel="me" aria-label={`X, ${link.label}`} title={link.label} className="nav-link max-[22rem]:hidden">
+                <a key={link.href} href={link.href} rel="me" aria-label={`X, ${link.label}`} title={link.label} className="nav-link max-sm:hidden">
                   <XMark number={link.x} />
                 </a>
               ),
