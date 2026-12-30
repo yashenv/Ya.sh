@@ -6,7 +6,8 @@ export const site = {
   social: [
     { label: "GitHub", href: "https://github.com/yashenv" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/yash-raj-in/" },
-    { label: "X", href: "https://x.com/yashrajstwt" },
+    { label: "@yash0wtf", href: "https://x.com/yash0wtf", x: 1 },
+    { label: "@yashrajstwt", href: "https://x.com/yashrajstwt", x: 2 },
     { label: "dev.to", href: "https://dev.to/yashraj10" },
   ],
   nav: [

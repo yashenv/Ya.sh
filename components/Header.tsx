@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { XMark } from "./XMark";
 
 /** `current` is the address of the section being read; leave it out on the home page. */
 export function Header({ current }: { current?: string }) {
@@ -14,15 +15,23 @@ export function Header({ current }: { current?: string }) {
             <path fill="#fff" d="M3 2h2v2H3z" />
           </svg>
         </Link>
-        <nav aria-label="Main" className="ml-auto flex gap-5 sm:gap-7">
+        <nav aria-label="Main" className="ml-auto flex items-center gap-4 sm:gap-7">
           {site.nav.map((item) => (
             <Link key={item.href} href={item.href} aria-current={item.href === current ? "true" : undefined} className="nav-link">
               {item.label}
             </Link>
           ))}
-          <a href={site.social[0].href} className="nav-link max-[22rem]:hidden">
+          <a href={site.social[0].href} className="nav-link max-sm:hidden">
             GitHub
           </a>
+          {site.social.map(
+            (link) =>
+              link.x && (
+                <a key={link.href} href={link.href} rel="me" aria-label={`X, ${link.label}`} title={link.label} className="nav-link max-[22rem]:hidden">
+                  <XMark number={link.x} />
+                </a>
+              ),
+          )}
         </nav>
       </div>
     </header>
